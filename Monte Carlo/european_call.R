@@ -21,7 +21,7 @@ monte_carlo_european_call_antithetic_variates =
   
   # important statistics regarding the estimate
   price = mean(payoff)
-  std_error = 1.96 * sd(payoff) / sqrt(n / 2)
+  std_error = 1.96 * sd(payoff) / sqrt(simulation_number / 2)
   lower_bound = price - std_error
   upper_bound = price + std_error
   
