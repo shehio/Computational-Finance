@@ -1,1 +1,14 @@
 .DS_Store
+
+# MATLAB
+*.asv
+*.mat
+*.mex*
+
+# Octave
+octave-workspace
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
