@@ -16,5 +16,5 @@ for (i in 1:length(ns))
   struct = monte_carlo_area(e_xy2, n, 0, 1, 0, 1)
   E_x = struct[1]
   V_x = struct[2]
-  print(paste("Area of f(x) = x from 0 to 1: ", E_x, ", with variance: ", V_x))
+  print(paste("Area of f(x, y) = exp((x + y)^2) over the unit square: ", E_x, ", with variance: ", V_x))
 }

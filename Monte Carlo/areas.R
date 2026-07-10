@@ -29,17 +29,17 @@ for (i in 1:length(ns))
   struct = monte_carlo_area(quadratic, n, 0, 1)
   E_x2 = struct[1]
   V_x2 = struct[2]
-  print(paste("Area of f(x) = x from 0 to 1: ", E_x2, ", with variance: ", V_x2))
+  print(paste("Area of f(x) = x^2 from 0 to 1: ", E_x2, ", with variance: ", V_x2))
   
   sinusoidal  = function(x) sin(x)
   struct = monte_carlo_area(sinusoidal, n, 0, 1)
   E_sin = struct[1]
   V_sin = struct[2]
-  print(paste("Area of f(x) = x from 0 to 1: ", E_sin, ", with variance: ", V_sin))
+  print(paste("Area of f(x) = sin(x) from 0 to 1: ", E_sin, ", with variance: ", V_sin))
   
   exponential  = function(x) exp(x)
   struct = monte_carlo_area(exponential, n, 0, 1)
   E_exp = struct[1]
   V_exp = struct[2]
-  print(paste("Area of f(x) = x from 0 to 1: ", E_exp, ", with variance: ", V_exp))
+  print(paste("Area of f(x) = exp(x) from 0 to 1: ", E_exp, ", with variance: ", V_exp))
 }

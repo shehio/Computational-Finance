@@ -1,4 +1,4 @@
-function data = getmarketdata(symbol, startDate, endDate, interval, dataChoice)
+function data = getMarketData(symbol, startDate, endDate, interval, dataChoice)
     % A fork from Artem Lenskiy
     %
     % Downloads market data from Yahoo Finance for a specified symbol and 

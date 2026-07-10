@@ -1,7 +1,7 @@
 calculate_option_payoff_from_normal_samples = function(initial_price, strike_price, volatiltiy, time_in_years, risk_free_rate, normal_samples)
 {
   projected_asset_price = 
-    initial_price * exp(risk_free_rate - 0.5 * (volatiltiy ** 2) * time_in_years + volatiltiy * normal_samples * sqrt(time_in_years))
+    initial_price * exp((risk_free_rate - 0.5 * (volatiltiy ** 2)) * time_in_years + volatiltiy * normal_samples * sqrt(time_in_years))
   payoff = exp(-risk_free_rate * time_in_years) * pmax(projected_asset_price - strike_price, 0)
   return(payoff)
 }

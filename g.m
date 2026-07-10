@@ -1,4 +1,4 @@
-function y = f(guess, coupons_per_year, years, interest, price)
+function y = g(guess, coupons_per_year, years, interest, price)
 syms k
 coupons = coupons_per_year * years;
 func = interest * exp(-k / coupons_per_year * guess);
