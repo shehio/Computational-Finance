@@ -56,9 +56,13 @@ for i = 1:length(gammas)
     phi_m = beta - n;
 
     for j = 1:Ndt
-        u_t = beta * (phi_m * exp(-omega/2 * (T - t(j))) - phi_p * exp(omega/2 ...
-            * (T - t(j)))) / (phi_m * exp(-omega/2 * (T - t(j))) + phi_p * exp(omega/2 ...
-            * (T - t(j))));
+        if (A == 0)
+            u_t = -n / (1 + n * (T - t(j)) / (2 * k)); % the limit as gamma goes to 0
+        else
+            u_t = beta * (phi_m * exp(-omega/2 * (T - t(j))) - phi_p * exp(omega/2 ...
+                * (T - t(j)))) / (phi_m * exp(-omega/2 * (T - t(j))) + phi_p * exp(omega/2 ...
+                * (T - t(j))));
+        end
         nu = u_t / (2 * k) * Q(:, j);
             
         kappa(:, j + 1) = kappa(:, j) + ...
