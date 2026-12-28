@@ -1,3 +1,6 @@
+if ~exist('prices', 'var')
+    prices = get_prices();
+end
 assignment(prices)
 
 % plot the following:
@@ -6,7 +9,6 @@ assignment(prices)
 % 3. the global minimum variance portfolio.
 
 function assignment(prices)
-%  prices = get_prices();
     [mu_annualized, sigma_annualized] = preprocess(prices);
     riskFreeRate = 0.005;
     hold on
@@ -52,15 +54,16 @@ function assignment(prices)
 end
 
 function prices = get_prices()
-    if(~exist('prices','var') || size(prices) ~= [1509, 10])
-         prices = zeros(1509, 10);
-         stocks = ["MSFT", "AAPL", "ORCL", "EBAY", "GOOG", "INTC", "BBBY", "MMM", "TEVA", "GE"];
-         for i = 1:length(stocks)
-            stock = stocks(i);
-            data = getMarketData(char(stock), '1-Jan-2012', '31-Dec-2017', '1d', 5);
-            prices(:, i) = data;
-         end
+    % Yahoo no longer serves the download that getMarketData.m requests, so read
+    % the adjusted daily closes for 2012 to 2017 from a file: one row per date,
+    % one column per stock, with the tickers in the header.
+    stocks = {'MSFT', 'AAPL', 'ORCL', 'EBAY', 'GOOG', 'INTC', 'BBBY', 'MMM', 'TEVA', 'GE'};
+    if ~isfile('prices.csv')
+        error('Markowitz needs a prices matrix in the workspace, or a prices.csv file. See the README.');
     end
+    data = readtable('prices.csv');
+    prices = data{:, stocks};
+    prices = prices(all(~isnan(prices), 2), :); % keep the dates that every stock has
 end
 
 %% arithmatic returns

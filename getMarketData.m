@@ -1,6 +1,9 @@
 function data = getMarketData(symbol, startDate, endDate, interval, dataChoice)
     % A fork from Artem Lenskiy
     %
+    % This no longer works: Yahoo removed the crumb from its pages and now
+    % requires a login for the download address. Kept for reference.
+    %
     % Downloads market data from Yahoo Finance for a specified symbol and 
     % time range.
     % 
