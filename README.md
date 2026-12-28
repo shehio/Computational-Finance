@@ -13,7 +13,7 @@ scripts for Monte Carlo simulation and sampling methods.
 | `f.m` | Helper for `yieldCurve.m`: prices a coupon bond with previously bootstrapped yields, leaving the last segment's yield as the unknown (root-found with `fzero`). |
 | `g.m` | Helper for `yieldCurve.m`: bond price minus market price as a function of a single flat yield, used to solve for yield-to-maturity. |
 | `almgren_chriss.m` | Monte Carlo simulation of optimal liquidation under the Almgren-Chriss model, comparing terminal-wealth mean/std frontiers for constant vs. stochastic (mean-reverting) temporary price impact across risk-aversion levels. |
-| `getMarketData.m` | Downloads historical market data from Yahoo Finance (fork of Artem Lenskiy's downloader). Used by `Markowitz.m` to fetch prices. Note: the Yahoo endpoint it targets has changed over the years and may require updating. |
+| `getMarketData.m` | Downloaded historical market data from Yahoo Finance (fork of Artem Lenskiy's downloader). It no longer works, because Yahoo closed the endpoint it targets; kept for reference. |
 
 ### Running
 
@@ -22,8 +22,15 @@ Open MATLAB in the repository root and run any script, e.g.:
 ```matlab
 yieldCurve
 almgren_chriss
-Markowitz   % needs price data; see get_prices() inside the script
+Markowitz   % needs price data, see below
 ```
+
+`Markowitz.m` uses the `prices` matrix in the workspace if there is one (one row
+per day, one column per stock). Otherwise it reads `prices.csv` from the repository
+root, which you must supply: a `Date` column, then the adjusted daily closes for
+2012 to 2017 under the headers `MSFT`, `AAPL`, `ORCL`, `EBAY`, `GOOG`, `INTC`, `BBBY`,
+`MMM`, `TEVA`, and `GE`. Bed Bath & Beyond was delisted in 2023, so check that your
+source gives that company's old prices for `BBBY`.
 
 Requirements: `yieldCurve.m` uses the Symbolic Math Toolbox (`syms`,
 `symsum`); `Markowitz.m` uses the Optimization Toolbox (`optimvar`,
