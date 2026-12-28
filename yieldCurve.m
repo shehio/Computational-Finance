@@ -68,14 +68,14 @@ m_durations
 % =========================
 
 durations = [];
+% Discount each coupon at the bootstrapped rate of its own segment, as f.m does.
+coupon_yields = repelem(yields, coupons_per_year * diff([0 years]));
 for i = 1 : length(years)
-    % Tn = k/coupons_per_year;
-    Tn = years(i);
-    func = k / coupons_per_year * interest * exp(-k /coupons_per_year * yields(i));
-    a = 1;
-    b = coupons_per_year * years(i) - 1;
-    added_term = Tn * (1 + interest) * exp(- Tn * yields(i));
-    d = double(symsum(func, k, a, b) + added_term) / prices(i);
+    coupons = 1 : coupons_per_year * years(i);
+    times = coupons / coupons_per_year;
+    cash_flows = interest * ones(size(times));
+    cash_flows(end) = cash_flows(end) + 1;
+    d = sum(times .* cash_flows .* exp(-times .* coupon_yields(coupons))) / prices(i);
     durations = [durations d];
 end
 
